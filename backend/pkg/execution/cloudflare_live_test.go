@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -36,6 +37,13 @@ func TestCloudflareLive(t *testing.T) {
 		t.Skip("live proof needs CF_WORKFLOWS_ACCOUNT_ID, CF_WORKFLOWS_API_TOKEN (Workers Scripts Write) and CF_WORKFLOWS_NAME")
 	}
 
+	// Preflight, part 1: name a credential-type mistake instead of letting it look
+	// like a scope problem. An OAuth access token (cfoat_…) is short-lived and must
+	// never stand in for a long-lived API token — the repo's own .env says the same.
+	if strings.HasPrefix(apiToken, "cfoat_") {
+		t.Skip("CF_WORKFLOWS_API_TOKEN is an OAuth access token (cfoat_…): it is short-lived and expires, so it cannot be used as a controlled-run credential. Create a static API token (My Profile → API Tokens → Create Custom Token) with Account → Workers Scripts → Edit, then re-run.")
+	}
+
 	adapter, err := NewCloudflare(accountID, workflow, apiToken)
 	if err != nil {
 		t.Fatalf("NewCloudflare: %v", err)
@@ -45,6 +53,48 @@ func TestCloudflareLive(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
+
+	// Preflight: one account-scoped read that validates three things at once — the
+	// account id routes, the credential works, and the named workflow exists. A
+	// single instance read cannot do this: Cloudflare answers 404 for an unknown
+	// account before it looks at the token, which would look "authorised".
+	preflightURL := fmt.Sprintf("%s/accounts/%s/workflows", strings.TrimRight(adapter.BaseURL, "/"), url.PathEscape(accountID))
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, preflightURL, nil)
+	if err != nil {
+		t.Fatalf("preflight request: %v", err)
+	}
+	req.Header.Set("Authorization", "Bearer "+apiToken)
+	resp, err := adapter.HTTP.Do(req)
+	if err != nil {
+		t.Fatalf("preflight transport: %v", err)
+	}
+	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	_ = resp.Body.Close()
+	switch resp.StatusCode {
+	case http.StatusOK:
+		var listing struct {
+			Result []struct {
+				Name string `json:"name"`
+			} `json:"result"`
+		}
+		if err := json.Unmarshal(raw, &listing); err != nil {
+			t.Fatalf("preflight decode: %v (%s)", err, truncate(string(raw), 200))
+		}
+		names := make([]string, 0, len(listing.Result))
+		for _, w := range listing.Result {
+			names = append(names, w.Name)
+		}
+		if !contains(names, workflow) {
+			t.Fatalf("workflow %q is not in account %s (visible: %s)", workflow, accountID, strings.Join(names, ", "))
+		}
+		t.Logf("preflight: credential valid, account routes, workflow %q present (%d visible)", workflow, len(names))
+	case http.StatusUnauthorized, http.StatusForbidden:
+		t.Fatalf("the API rejected the credential (HTTP %d): the token is invalid or expired, or it lacks Account → Workers Scripts → Edit for account %s.", resp.StatusCode, accountID)
+	case http.StatusNotFound:
+		t.Fatalf("account %s was not found (HTTP %d): check CF_WORKFLOWS_ACCOUNT_ID.", accountID, resp.StatusCode)
+	default:
+		t.Fatalf("preflight got HTTP %d for %s: %s", resp.StatusCode, preflightURL, truncate(string(raw), 200))
+	}
 
 	report := Report{Reasons: map[string]string{}}
 	pass := func(id string) { report.Passed = append(report.Passed, id) }
@@ -180,18 +230,27 @@ func TestCloudflareLive(t *testing.T) {
 }
 
 // countingTransport counts API calls so admission cases can prove they were
-// refused locally.
+// refused locally, and remembers the last HTTP status so the preflight can tell
+// "authorised but no such instance" (404) from "credential rejected" (401/403)
+// without parsing provider prose.
 type countingTransport struct {
 	inner http.RoundTripper
 	calls int64
+	last  int64
 }
 
 func (c *countingTransport) RoundTrip(r *http.Request) (*http.Response, error) {
 	atomic.AddInt64(&c.calls, 1)
-	return c.inner.RoundTrip(r)
+	resp, err := c.inner.RoundTrip(r)
+	if resp != nil {
+		atomic.StoreInt64(&c.last, int64(resp.StatusCode))
+	}
+	return resp, err
 }
 
 func (c *countingTransport) count() int64 { return atomic.LoadInt64(&c.calls) }
+
+func (c *countingTransport) lastStatus() int { return int(atomic.LoadInt64(&c.last)) }
 
 // liveRunID keeps live instances identifiable and collision-free.
 func liveRunID(suffix string) string {
