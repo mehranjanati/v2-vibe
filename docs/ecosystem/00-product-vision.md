@@ -10,3 +10,8 @@ commercially viable without a token; protocols as adapters; community
 extensions versioned and signed.
 
 Adaptive Intelligence is the shared platform capability (compose, activate, personalize, evaluate, evolve Intelligence) consumed by all eight products — defined in `architecture/adaptive-intelligence-architecture.md` (PROPOSED 2026-11-23); it is not a ninth product.
+
+Master Architecture alignment (2026-12-12, PROPOSED D23): the unified
+Intelligence lifecycle + Intelligence domain model + native Vibe Economy map
+the eight products onto the platform without re-branding it —
+[`architecture/master-architecture.md`](../architecture/master-architecture.md).

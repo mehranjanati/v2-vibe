@@ -127,3 +127,14 @@ M0–M5 surfaces; engineering P6.
   [`00-product-vision.md`](00-product-vision.md)).
 - No technology candidate becomes a commitment without an ADR
   ([`10-decisions-and-open-questions.md`](10-decisions-and-open-questions.md)).
+
+## Master Architecture alignment (2026-12-12)
+
+The unified map of the platform is
+[`architecture/master-architecture.md`](architecture/master-architecture.md)
+(PROPOSED D23). It defines the Intelligence lifecycle (Create → Discover →
+Evolve → Execute → Outcome → Monetization) and the native Vibe Economy, and
+keeps the future Web3 work as a **separate long-term track**
+(`LONG_TERM_STRATEGIC_TRACK_NOT_MVP`,
+[`architecture/blockchain-and-web3.md`](architecture/blockchain-and-web3.md))
+that never changes the M0–M6 product phases or the engineering P0–P6 layers.

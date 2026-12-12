@@ -73,3 +73,12 @@ ADI-EVAL-002 [DONE 2026-11-23, runner design] -> ADI-EVAL-003 [DONE 2026-11-23, 
 ADI-FOUND-002 -> ADI-ECO-001 [BLOCKED] -> ADI-ECO-002 [BLOCKED] -> ADI-ECO-003 [BLOCKED] -> ADI-ECO-004 [BLOCKED]
 P1-AGT-004 [DONE 2026-11-24: D8.2 + D8.3 + D8.4] -> ADI-CTX-003 [DONE 2026-11-25: eligibility core, pure library] -> ADI-CTX-004 [PREPARED, dependency satisfied]; P1-AGT-004 -> ADI-ECO-001 [BLOCKED]. ADI-EVT-002 blocked on P7-RUN-001 (DONE); ADI-ECO-003 blocked on O24/O25; ADI-ECO-002 blocked on O27.
 First executable proof (single-agent adaptive composition) is gated by D8/D9 and is not in NEXT_EXECUTION. `P1-AGT-004` and `ADI-CTX-003` are DONE; the next executable step is the owner decision on O1 evidence (which also governs any activation caller); ADI-CTX-003 is PREPARED, not NEXT.
+
+## Architecture alignment (2026-12-12, docs only)
+
+D23 (PROPOSED) introduces the Intelligence domain concept, the Intelligence
+Lifecycle and the native Vibe Economy — documentation only; it adds no task ID,
+renumbers nothing and changes no status. Canonical map:
+`docs/architecture/master-architecture.md`; sibling docs for the domain model,
+outcome model, Vibe Economy, data/historical learning and the Web3 boundary.
+No Web3 work moves into MVP: the P0–P7 line and the W0–W6 track are unchanged.

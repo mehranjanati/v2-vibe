@@ -35,6 +35,7 @@
 | W3-SANDBOX | Contract build and test sandbox | PROPOSED | `architecture/adr-web3-execution-sandbox.md` |
 | W3-SIGN | Wallet-first signing authority | PROPOSED | `architecture/adr-web3-signing-authority.md` |
 | W3-VER | Smart Contract IR versioning and compatibility | **ACCEPTED (D22, 2026-11-25)** | `architecture/adr-web3-contract-ir-versioning.md` |
+| D23 | Master Architecture alignment — Intelligence domain concept, Intelligence Lifecycle, native Vibe Economy | **PROPOSED (2026-12-12, docs only)** | `ecosystem/10-decisions-and-open-questions.md`, `architecture/master-architecture.md` |
 
 ## Open questions carried (still unresolved)
 
@@ -44,4 +45,9 @@ interface choice — D21 narrows, PoC decides) · O24 (vault rotation) · O25
 · O28 (eval datasets) · O9–O13 per the strategy log. Web3 adds O30
 (wallet standard pin), O31 (toolchain comparison), O32 (LayerZero docs
 verification), O33 (verifier default), O34 (managed-signer custody);
-tracked in `ecosystem/10-decisions-and-open-questions.md`.
+tracked in `ecosystem/10-decisions-and-open-questions.md`. The Master
+Architecture alignment (D23, PROPOSED) adds O35 (Intelligence term adoption),
+O36 (Team/Workflow/Application as kinds vs compositions), O37 (Vibe Economy
+naming + pricing units), O38 (Discover/Earn revenue-attribution mechanics),
+O39 (Blockchain Control Plane as plane vs domain), O40 (single canonical home
+for lifecycle-stage descriptions) — all unresolved, for Architecture Review.

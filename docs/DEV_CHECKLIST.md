@@ -6,6 +6,8 @@
 > [`12-agentic-platform-strategy.md`](12-agentic-platform-strategy.md) (system model and moats: [`PRODUCT_THESIS.md`](PRODUCT_THESIS.md)). Current reality:
 > [`DEV_STATUS.md`](DEV_STATUS.md). Task-spec quality contract:
 > [`DEV_TASKS_SPEC.md`](DEV_TASKS_SPEC.md).
+> Master Architecture (2026-12-12, PROPOSED D23, docs-only map — adds no task
+> and changes no status): [`architecture/master-architecture.md`](architecture/master-architecture.md).
 > Product-phase roadmap (M0–M6 Agentic Platform strategy, mapped onto these engineering
 > layers): [`03-product-roadmap.md`](03-product-roadmap.md) — the phase model
 > below is unchanged by that strategy reframe.

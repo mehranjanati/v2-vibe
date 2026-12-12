@@ -135,4 +135,38 @@ source-verification service per chain profile). O34 managed-signer custody
 (deferred; needs custody review plus ADR before any design). Remaining opens
 gate their own implementation tasks only; none gates current P0–P7 work.
 
+## Master Architecture alignment (PROPOSED 2026-12-12)
+
+**D23 — Master Architecture alignment: Intelligence domain concept, Intelligence
+Lifecycle, native Vibe Economy.** Introduce three unifying domain concepts
+without changing identity or invalidating any accepted decision: (1)
+**Intelligence** — the reusable, versionable artifact domain concept in six
+forms (Skill, Agent, Team, Workflow, System, Application); (2) the
+**Intelligence Lifecycle** — Create → Discover → Evolve → Execute → Outcome →
+Monetization — as the shared lifecycle connecting all platform capabilities;
+(3) **Vibe Economy** — the native economic model, independent of blockchain.
+Preserves, verbatim in substance: **D7** (VibeSDK Open Agentic Platform
+identity, one Canonical System IR), **D10** (the eight-product ecosystem as a
+long-term capability architecture layered on the platform — never eight
+independent/isolated systems), **D14** (no token/chain in MVP), **D16**
+(execution contract C1–C18), **D22** (System IR vs Smart Contract IR
+separation). No code, no new manifest kind, no new store, no rebrand. Canonical
+map: [`architecture/master-architecture.md`](../architecture/master-architecture.md).
+Naming and any modeling consequence stay open (O35–O40) for Architecture Review.
+
+### New open questions (Architecture Review)
+
+- **O35** — exact adoption scope of the "Intelligence" umbrella term and where
+  "agentic" language remains; naming only, no re-brand.
+- **O36** — whether Team/Workflow/Application become first-class manifest or IR
+  kinds, or stay compositions of the existing Agent/Skill/Tool/System kinds.
+- **O37** — "Vibe Economy" naming and the canonical pricing units
+  (runs/outcomes/take-rate) before any UI or branding term is adopted.
+- **O38** — Discover & Earn creator revenue-sharing split and attribution
+  mechanics (deferred to M5; no terms pinned).
+- **O39** — "Blockchain Control Plane" as a plane versus a capability domain
+  inside the execution/integration layer.
+- **O40** — single canonical home for lifecycle-stage descriptions (Master
+  Architecture apex vs per-stage owner docs) to avoid duplication.
+
 

@@ -98,6 +98,13 @@ compiler, generator, bridge, or deployment code. Commercial entry point and
 MVP scope: `ecosystem/11-web3-network-economy.md` and
 `ecosystem/14-product-and-business-model.md`.
 
+Master Architecture alignment (2026-12-12, docs only, PROPOSED D23): a
+canonical map now connects the Intelligence lifecycle (Create → Discover →
+Evolve → Execute → Outcome → Monetization), the Intelligence domain model and
+the native Vibe Economy — documented in
+[`architecture/master-architecture.md`](architecture/master-architecture.md)
+and sibling docs. No implementation, runtime or status changed by it.
+
 <a id="current-implementation-state"></a>
 
 ## Current Implementation State

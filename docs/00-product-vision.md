@@ -6,6 +6,9 @@
 > Historical VibeSDK Agent Builder content is preserved below this notice.
 > Companion index: `ARCHITECTURE_CONSOLIDATION_REPORT.md`. Glossary:
 > `18-glossary-and-architecture-terms.md`.
+> Master Architecture (2026-12-12, PROPOSED D23): one unified map of the
+> Intelligence lifecycle, domain model and native Vibe Economy —
+> [`architecture/master-architecture.md`](architecture/master-architecture.md).
 
 # Ecosystem vision (canonical, 2026-11-21)
 
